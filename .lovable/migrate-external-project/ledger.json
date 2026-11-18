@@ -1,0 +1,19 @@
+{
+  "source": "code-archive",
+  "artifact": "screenshot-to-site-main.zip",
+  "capabilities": [
+    { "capability": "application code", "source": "uploaded ZIP", "outcome": "migrate", "status": "inspected", "next_action": "Preserve the existing FasalOne routes, screens, services, assets, and design in this workspace." },
+    { "capability": "database schema", "source": "not present in archive", "outcome": "none detected", "status": "not applicable", "next_action": "No database schema or migration was supplied." },
+    { "capability": "application records", "source": "not present in archive", "outcome": "none detected", "status": "not applicable", "next_action": "No application database or record export was supplied." },
+    { "capability": "auth identities", "source": "not present in archive", "outcome": "none detected", "status": "not applicable", "next_action": "The documented product browsing flow has no accounts." },
+    { "capability": "authorization", "source": "not present in archive", "outcome": "none detected", "status": "not applicable", "next_action": "No roles or access-control rules were supplied." },
+    { "capability": "uploaded file bytes", "source": "browser-local crop photo flow", "outcome": "preserve behavior", "status": "inspected", "next_action": "Keep photo previews local; no stored uploads were found." },
+    { "capability": "external providers", "source": "separate FastAPI service contract; official data providers listed as planned", "outcome": "preserve integration boundary", "status": "pending", "next_action": "The service URL and tested provider connections are not included; keep honest unavailable/demo states until provided." },
+    { "capability": "public endpoints", "source": "none found", "outcome": "none detected", "status": "not applicable", "next_action": "No public endpoint handlers were supplied." },
+    { "capability": "callbacks and webhooks", "source": "none found", "outcome": "none detected", "status": "not applicable", "next_action": "No callbacks or webhooks were supplied." },
+    { "capability": "schedules", "source": "none found", "outcome": "none detected", "status": "not applicable", "next_action": "No scheduled jobs were supplied." },
+    { "capability": "secrets and configuration", "source": ".env.example", "outcome": "preserve variable name only", "status": "pending", "next_action": "VITE_API_BASE_URL is an endpoint URL, not a credential; no environment values or provider keys were included." },
+    { "capability": "cutover", "source": "current Lovable workspace", "outcome": "pending", "status": "not started", "next_action": "Import the inspected FasalOne app into this workspace without replacing its TanStack platform setup." },
+    { "capability": "verification", "source": "existing archive tests and preview", "outcome": "pending", "status": "not started", "next_action": "Run focused tests and validate core routes and phone-sized layout after import." }
+  ]
+}

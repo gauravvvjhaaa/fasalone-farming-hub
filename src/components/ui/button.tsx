@@ -9,6 +9,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        weather: "text-primary-foreground hover:bg-primary-foreground/15",
+        chip: "border border-border bg-card text-muted-foreground hover:bg-accent",
+        selected: "border border-primary bg-secondary text-primary",
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:

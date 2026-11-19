@@ -10,33 +10,189 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AlertsRouteImport } from './routes/alerts'
+import { Route as CompareRouteImport } from './routes/compare'
+import { Route as CropDoctorRouteImport } from './routes/crop-doctor'
+import { Route as MandiRouteImport } from './routes/mandi'
+import { Route as MoreRouteImport } from './routes/more'
+import { Route as MspRouteImport } from './routes/msp'
+import { Route as RainfallRouteImport } from './routes/rainfall'
+import { Route as SchemesRouteImport } from './routes/schemes'
+import { Route as SourcesRouteImport } from './routes/sources'
+import { Route as WeatherRouteImport } from './routes/weather'
+import { Route as SchemesIndexRouteImport } from './routes/schemes.index'
+import { Route as SchemesIdRouteImport } from './routes/schemes.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AlertsRoute = AlertsRouteImport.update({
+  id: '/alerts',
+  path: '/alerts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CropDoctorRoute = CropDoctorRouteImport.update({
+  id: '/crop-doctor',
+  path: '/crop-doctor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MandiRoute = MandiRouteImport.update({
+  id: '/mandi',
+  path: '/mandi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MoreRoute = MoreRouteImport.update({
+  id: '/more',
+  path: '/more',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MspRoute = MspRouteImport.update({
+  id: '/msp',
+  path: '/msp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RainfallRoute = RainfallRouteImport.update({
+  id: '/rainfall',
+  path: '/rainfall',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SchemesRoute = SchemesRouteImport.update({
+  id: '/schemes',
+  path: '/schemes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SourcesRoute = SourcesRouteImport.update({
+  id: '/sources',
+  path: '/sources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WeatherRoute = WeatherRouteImport.update({
+  id: '/weather',
+  path: '/weather',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SchemesIndexRoute = SchemesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SchemesRoute,
+} as any)
+const SchemesIdRoute = SchemesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => SchemesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/alerts': typeof AlertsRoute
+  '/compare': typeof CompareRoute
+  '/crop-doctor': typeof CropDoctorRoute
+  '/mandi': typeof MandiRoute
+  '/more': typeof MoreRoute
+  '/msp': typeof MspRoute
+  '/rainfall': typeof RainfallRoute
+  '/schemes': typeof SchemesRouteWithChildren
+  '/sources': typeof SourcesRoute
+  '/weather': typeof WeatherRoute
+  '/schemes/$id': typeof SchemesIdRoute
+  '/schemes/': typeof SchemesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/alerts': typeof AlertsRoute
+  '/compare': typeof CompareRoute
+  '/crop-doctor': typeof CropDoctorRoute
+  '/mandi': typeof MandiRoute
+  '/more': typeof MoreRoute
+  '/msp': typeof MspRoute
+  '/rainfall': typeof RainfallRoute
+  '/sources': typeof SourcesRoute
+  '/weather': typeof WeatherRoute
+  '/schemes/$id': typeof SchemesIdRoute
+  '/schemes': typeof SchemesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/alerts': typeof AlertsRoute
+  '/compare': typeof CompareRoute
+  '/crop-doctor': typeof CropDoctorRoute
+  '/mandi': typeof MandiRoute
+  '/more': typeof MoreRoute
+  '/msp': typeof MspRoute
+  '/rainfall': typeof RainfallRoute
+  '/schemes': typeof SchemesRouteWithChildren
+  '/sources': typeof SourcesRoute
+  '/weather': typeof WeatherRoute
+  '/schemes/$id': typeof SchemesIdRoute
+  '/schemes/': typeof SchemesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/alerts'
+    | '/compare'
+    | '/crop-doctor'
+    | '/mandi'
+    | '/more'
+    | '/msp'
+    | '/rainfall'
+    | '/schemes'
+    | '/sources'
+    | '/weather'
+    | '/schemes/$id'
+    | '/schemes/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/alerts'
+    | '/compare'
+    | '/crop-doctor'
+    | '/mandi'
+    | '/more'
+    | '/msp'
+    | '/rainfall'
+    | '/sources'
+    | '/weather'
+    | '/schemes/$id'
+    | '/schemes'
+  id:
+    | '__root__'
+    | '/'
+    | '/alerts'
+    | '/compare'
+    | '/crop-doctor'
+    | '/mandi'
+    | '/more'
+    | '/msp'
+    | '/rainfall'
+    | '/schemes'
+    | '/sources'
+    | '/weather'
+    | '/schemes/$id'
+    | '/schemes/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AlertsRoute: typeof AlertsRoute
+  CompareRoute: typeof CompareRoute
+  CropDoctorRoute: typeof CropDoctorRoute
+  MandiRoute: typeof MandiRoute
+  MoreRoute: typeof MoreRoute
+  MspRoute: typeof MspRoute
+  RainfallRoute: typeof RainfallRoute
+  SchemesRoute: typeof SchemesRouteWithChildren
+  SourcesRoute: typeof SourcesRoute
+  WeatherRoute: typeof WeatherRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +204,118 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/alerts': {
+      id: '/alerts'
+      path: '/alerts'
+      fullPath: '/alerts'
+      preLoaderRoute: typeof AlertsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/crop-doctor': {
+      id: '/crop-doctor'
+      path: '/crop-doctor'
+      fullPath: '/crop-doctor'
+      preLoaderRoute: typeof CropDoctorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mandi': {
+      id: '/mandi'
+      path: '/mandi'
+      fullPath: '/mandi'
+      preLoaderRoute: typeof MandiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/more': {
+      id: '/more'
+      path: '/more'
+      fullPath: '/more'
+      preLoaderRoute: typeof MoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/msp': {
+      id: '/msp'
+      path: '/msp'
+      fullPath: '/msp'
+      preLoaderRoute: typeof MspRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rainfall': {
+      id: '/rainfall'
+      path: '/rainfall'
+      fullPath: '/rainfall'
+      preLoaderRoute: typeof RainfallRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/schemes': {
+      id: '/schemes'
+      path: '/schemes'
+      fullPath: '/schemes'
+      preLoaderRoute: typeof SchemesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sources': {
+      id: '/sources'
+      path: '/sources'
+      fullPath: '/sources'
+      preLoaderRoute: typeof SourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/weather': {
+      id: '/weather'
+      path: '/weather'
+      fullPath: '/weather'
+      preLoaderRoute: typeof WeatherRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/schemes/': {
+      id: '/schemes/'
+      path: '/'
+      fullPath: '/schemes/'
+      preLoaderRoute: typeof SchemesIndexRouteImport
+      parentRoute: typeof SchemesRoute
+    }
+    '/schemes/$id': {
+      id: '/schemes/$id'
+      path: '/$id'
+      fullPath: '/schemes/$id'
+      preLoaderRoute: typeof SchemesIdRouteImport
+      parentRoute: typeof SchemesRoute
+    }
   }
 }
 
+interface SchemesRouteChildren {
+  SchemesIdRoute: typeof SchemesIdRoute
+  SchemesIndexRoute: typeof SchemesIndexRoute
+}
+
+const SchemesRouteChildren: SchemesRouteChildren = {
+  SchemesIdRoute: SchemesIdRoute,
+  SchemesIndexRoute: SchemesIndexRoute,
+}
+
+const SchemesRouteWithChildren =
+  SchemesRoute._addFileChildren(SchemesRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AlertsRoute: AlertsRoute,
+  CompareRoute: CompareRoute,
+  CropDoctorRoute: CropDoctorRoute,
+  MandiRoute: MandiRoute,
+  MoreRoute: MoreRoute,
+  MspRoute: MspRoute,
+  RainfallRoute: RainfallRoute,
+  SchemesRoute: SchemesRouteWithChildren,
+  SourcesRoute: SourcesRoute,
+  WeatherRoute: WeatherRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

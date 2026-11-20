@@ -1,5 +1,15 @@
 # FasalOne delivery
 
+## Current redesign and Phase 1
+- [ ] Apply the supplied dark claymorphism direction and official FasalOne emblem across the existing app
+- [ ] Update the home dashboard and responsive header/navigation while preserving existing data modules
+- [ ] Complete Hindi/English coverage for all existing screens and persist the preference
+- [ ] Add persistent Dark/Light/System theme choices and accessible text sizing
+- [ ] Add a distinct notification centre and persistent category preferences without inventing live alerts
+- [ ] Improve the profile/settings page with the requested local preferences and support information
+- [ ] Verify existing routes, language/theme persistence, notification controls, mobile layout, and diagnostics
+- [ ] Connect live notification triggers only when a verified data integration is available
+
 ## Foundation
 - [x] Theme, translations, shared shell and API contracts
 - [x] Home, Mandi/compare, MSP, schemes/details

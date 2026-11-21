@@ -41,30 +41,30 @@ const cropOptions = ['wheat', 'paddy', 'mustard'];
 function isNotificationRecord(value: unknown): value is NotificationRecord {
   if (!value || typeof value !== 'object') return false;
   const item = value as Record<string, unknown>;
-  return typeof item.id === 'string'
-    && notificationCategories.includes(item.category as NotificationCategory)
-    && typeof item.title === 'string'
-    && typeof item.dueAt === 'string'
-    && typeof item.createdAt === 'string'
-    && typeof item.read === 'boolean';
+  return typeof item['id'] === 'string'
+    && notificationCategories.includes(item['category'] as NotificationCategory)
+    && typeof item['title'] === 'string'
+    && typeof item['dueAt'] === 'string'
+    && typeof item['createdAt'] === 'string'
+    && typeof item['read'] === 'boolean';
 }
 
 export function restorePreferences(value: unknown): { preferences: SavedPreferences; notifications: NotificationRecord[] } {
   const saved = value && typeof value === 'object' ? value as Record<string, unknown> : {};
-  const savedCategories = saved.notificationPreferences && typeof saved.notificationPreferences === 'object'
-    ? saved.notificationPreferences as Partial<NotificationPreferences>
+  const savedCategories = saved['notificationPreferences'] && typeof saved['notificationPreferences'] === 'object'
+    ? saved['notificationPreferences'] as Partial<NotificationPreferences>
     : {};
-  const preferredCrops = Array.isArray(saved.preferredCrops)
-    ? saved.preferredCrops.filter((crop): crop is string => typeof crop === 'string' && cropOptions.includes(crop))
+  const preferredCrops = Array.isArray(saved['preferredCrops'])
+    ? saved['preferredCrops'].filter((crop): crop is string => typeof crop === 'string' && cropOptions.includes(crop))
     : preferenceDefaults.preferredCrops;
 
   return {
     preferences: {
-      language: saved.language === 'en' ? 'en' : 'hi',
-      district: isDistrict(saved.district) ? saved.district : preferenceDefaults.district,
-      theme: saved.theme === 'light' || saved.theme === 'system' ? saved.theme : 'dark',
-      textSize: saved.textSize === 'small' || saved.textSize === 'large' ? saved.textSize : 'normal',
-      displayName: typeof saved.displayName === 'string' ? saved.displayName.slice(0, 60) : '',
+      language: saved['language'] === 'en' ? 'en' : 'hi',
+      district: isDistrict(saved['district']) ? saved['district'] : preferenceDefaults.district,
+      theme: saved['theme'] === 'light' || saved['theme'] === 'system' ? saved['theme'] : 'dark',
+      textSize: saved['textSize'] === 'small' || saved['textSize'] === 'large' ? saved['textSize'] : 'normal',
+      displayName: typeof saved['displayName'] === 'string' ? saved['displayName'].slice(0, 60) : '',
       preferredCrops,
       notificationPreferences: {
         weather: typeof savedCategories.weather === 'boolean' ? savedCategories.weather : true,
@@ -73,7 +73,7 @@ export function restorePreferences(value: unknown): { preferences: SavedPreferen
         crops: typeof savedCategories.crops === 'boolean' ? savedCategories.crops : true,
       },
     },
-    notifications: Array.isArray(saved.notifications) ? saved.notifications.filter(isNotificationRecord) : [],
+    notifications: Array.isArray(saved['notifications']) ? saved['notifications'].filter(isNotificationRecord) : [],
   };
 }
 
@@ -139,8 +139,8 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     if (!ready) return;
     const root = document.documentElement;
     root.lang = preferences.language;
-    root.dataset.theme = preferences.theme;
-    root.dataset.textSize = preferences.textSize;
+    root.dataset['theme'] = preferences.theme;
+    root.dataset['textSize'] = preferences.textSize;
     const media = window.matchMedia('(prefers-color-scheme: dark)');
     const applyResolvedTheme = () => root.classList.toggle('dark', preferences.theme === 'dark' || (preferences.theme === 'system' && media.matches));
     applyResolvedTheme();

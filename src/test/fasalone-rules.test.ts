@@ -5,7 +5,23 @@ describe('data freshness',()=>{const time='2026-11-14T00:00:00Z';const base=Date
 
 import { mspSeed } from '@/services/api/msp-seed';
 import { test as t2, expect as e2 } from 'vitest';
+import { restorePreferences } from '@/features/preferences';
 t2('wheat MSP 2026-27 is Rs 2585 and wheat is rabi only', () => {
   e2(mspSeed.find(x => x.crop === 'wheat' && x.marketing_year === '2026-27')?.amount).toBe('2585');
   e2(mspSeed.filter(x => x.crop === 'wheat').every(x => x.season === 'rabi')).toBe(true);
+});
+
+t2('restores saved language, appearance and local notification state', () => {
+  const restored = restorePreferences({
+    language: 'en',
+    theme: 'light',
+    textSize: 'large',
+    district: 'Karnal',
+    notifications: [{ id: 'reminder-1', category: 'crops', title: 'Check wheat', dueAt: '2026-12-20T12:00:00.000Z', createdAt: '2026-12-13T12:00:00.000Z', read: false }],
+  });
+  expect(restored.preferences.language).toBe('en');
+  expect(restored.preferences.theme).toBe('light');
+  expect(restored.preferences.textSize).toBe('large');
+  expect(restored.notifications).toHaveLength(1);
+  expect(restored.notifications[0]?.read).toBe(false);
 });

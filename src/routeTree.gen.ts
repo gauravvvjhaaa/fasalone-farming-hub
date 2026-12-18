@@ -16,6 +16,7 @@ import { Route as CropDoctorRouteImport } from './routes/crop-doctor'
 import { Route as MandiRouteImport } from './routes/mandi'
 import { Route as MoreRouteImport } from './routes/more'
 import { Route as MspRouteImport } from './routes/msp'
+import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as RainfallRouteImport } from './routes/rainfall'
 import { Route as SchemesRouteImport } from './routes/schemes'
 import { Route as SourcesRouteImport } from './routes/sources'
@@ -58,6 +59,11 @@ const MspRoute = MspRouteImport.update({
   path: '/msp',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RainfallRoute = RainfallRouteImport.update({
   id: '/rainfall',
   path: '/rainfall',
@@ -97,6 +103,7 @@ export interface FileRoutesByFullPath {
   '/mandi': typeof MandiRoute
   '/more': typeof MoreRoute
   '/msp': typeof MspRoute
+  '/notifications': typeof NotificationsRoute
   '/rainfall': typeof RainfallRoute
   '/schemes': typeof SchemesRouteWithChildren
   '/sources': typeof SourcesRoute
@@ -112,6 +119,7 @@ export interface FileRoutesByTo {
   '/mandi': typeof MandiRoute
   '/more': typeof MoreRoute
   '/msp': typeof MspRoute
+  '/notifications': typeof NotificationsRoute
   '/rainfall': typeof RainfallRoute
   '/sources': typeof SourcesRoute
   '/weather': typeof WeatherRoute
@@ -127,6 +135,7 @@ export interface FileRoutesById {
   '/mandi': typeof MandiRoute
   '/more': typeof MoreRoute
   '/msp': typeof MspRoute
+  '/notifications': typeof NotificationsRoute
   '/rainfall': typeof RainfallRoute
   '/schemes': typeof SchemesRouteWithChildren
   '/sources': typeof SourcesRoute
@@ -144,6 +153,7 @@ export interface FileRouteTypes {
     | '/mandi'
     | '/more'
     | '/msp'
+    | '/notifications'
     | '/rainfall'
     | '/schemes'
     | '/sources'
@@ -159,6 +169,7 @@ export interface FileRouteTypes {
     | '/mandi'
     | '/more'
     | '/msp'
+    | '/notifications'
     | '/rainfall'
     | '/sources'
     | '/weather'
@@ -173,6 +184,7 @@ export interface FileRouteTypes {
     | '/mandi'
     | '/more'
     | '/msp'
+    | '/notifications'
     | '/rainfall'
     | '/schemes'
     | '/sources'
@@ -189,6 +201,7 @@ export interface RootRouteChildren {
   MandiRoute: typeof MandiRoute
   MoreRoute: typeof MoreRoute
   MspRoute: typeof MspRoute
+  NotificationsRoute: typeof NotificationsRoute
   RainfallRoute: typeof RainfallRoute
   SchemesRoute: typeof SchemesRouteWithChildren
   SourcesRoute: typeof SourcesRoute
@@ -244,6 +257,13 @@ declare module '@tanstack/react-router' {
       path: '/msp'
       fullPath: '/msp'
       preLoaderRoute: typeof MspRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rainfall': {
@@ -312,6 +332,7 @@ const rootRouteChildren: RootRouteChildren = {
   MandiRoute: MandiRoute,
   MoreRoute: MoreRoute,
   MspRoute: MspRoute,
+  NotificationsRoute: NotificationsRoute,
   RainfallRoute: RainfallRoute,
   SchemesRoute: SchemesRouteWithChildren,
   SourcesRoute: SourcesRoute,

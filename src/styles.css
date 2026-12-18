@@ -111,13 +111,14 @@
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 28px 0 14px; }
 .section-heading h2 { margin: 0; }
 .welcome-hero { position: relative; min-height: 210px; overflow: hidden; display: flex; align-items: center; border: 1px solid color-mix(in srgb, var(--primary) 36%, var(--border)); border-radius: 22px; background-color: #182118; background-position: center 62%; background-size: cover; box-shadow: var(--clay-shadow); }
-.welcome-hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(9 12 9 / 84%) 0%, rgb(10 13 10 / 65%) 44%, rgb(10 13 10 / 5%) 100%); }
-.welcome-copy { position: relative; z-index: 1; width: min(76%, 620px); padding: 26px clamp(18px, 4vw, 34px); }
+.welcome-background { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 58%; }
+.welcome-hero::before { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, rgb(9 12 9 / 88%) 0%, rgb(10 13 10 / 70%) 47%, rgb(10 13 10 / 12%) 100%); }
+.welcome-copy { position: relative; z-index: 2; width: min(76%, 620px); padding: 26px clamp(18px, 4vw, 34px); }
 .welcome-copy h1 { max-width: 510px; margin: 7px 0 7px; color: #fff; }
 .welcome-copy p { margin: 0; color: rgb(255 255 255 / 82%); font-size: .92rem; }
 .welcome-eyebrow { color: #d5efc9 !important; font-size: .76rem !important; font-weight: 700; }
 .district-pill { margin-top: 16px; min-height: 40px; padding-inline: 13px; border: 1px solid rgb(255 255 255 / 24%); border-radius: 999px; background: rgb(12 17 12 / 72%); color: #fff; }
-.welcome-farmer { position: absolute; right: clamp(8px, 5vw, 56px); bottom: -3px; width: clamp(100px, 20vw, 185px); height: 92%; object-fit: contain; object-position: center bottom; border-radius: 50% 50% 0 0; background: color-mix(in srgb, #f8f8f8 9%, transparent); }
+.welcome-farmer { position: absolute; z-index: 2; right: clamp(8px, 5vw, 56px); bottom: -3px; width: clamp(100px, 20vw, 185px); height: 92%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 8px 12px rgb(0 0 0 / 22%)); }
 .weather-panel { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 166px; margin-top: 18px; padding: 19px 22px; border: 1px solid var(--border); border-radius: 20px; background: var(--card); color: var(--foreground); box-shadow: var(--clay-shadow); }
 .weather-top { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .weather-location { display: flex; align-items: center; gap: 6px; font-size: .86rem; font-weight: 650; }
@@ -151,6 +152,7 @@
 .crop-price-market { display: block; color: var(--muted-foreground); font-size: .69rem; }
 .crop-price-value { color: var(--primary); font-size: 1.03rem; font-weight: 800; text-align: right; white-space: nowrap; }
 .market-card .data-footer { margin: 4px 17px 14px; }
+.dashboard-side { min-width: 0; }
 .market-scene { width: 100%; max-height: 190px; object-fit: cover; object-position: center 59%; }
 .data-card { margin-bottom: 12px; padding: 17px; border: 1px solid var(--border); border-radius: 18px; background: var(--card); box-shadow: var(--clay-shadow-soft); }
 .data-footer { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); color: var(--muted-foreground); font-size: .67rem; line-height: 1.7; }
@@ -186,6 +188,13 @@
 .setting-row > svg { flex: 0 0 auto; color: var(--primary); }
 .setting-row p { margin: 3px 0 0; color: var(--muted-foreground); font-size: .75rem; }
 .setting-row .grow { flex: 1; min-width: 0; }
+.setting-section { margin-top: 24px; padding: 17px; border: 1px solid var(--border); border-radius: 18px; background: var(--card); box-shadow: var(--clay-shadow-soft); }
+.setting-section > h2 { display: flex; align-items: center; gap: 9px; margin-bottom: 14px; }
+.setting-section > h2 svg { color: var(--primary); }
+.setting-section .setting-row { padding-block: 12px; }
+.support-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: 12px; }
+.support-card img { width: 76px; height: 76px; object-fit: contain; }
+.support-card p { margin: 0 0 3px; }
 .upload-area { margin: 16px 0; padding: 22px 15px; border: 1.5px dashed var(--border); border-radius: 18px; background: var(--card); text-align: center; }
 .upload-illustration { display: block; width: min(190px, 65%); height: 148px; margin: 0 auto 8px; object-fit: contain; }
 .photo-preview { width: 100%; aspect-ratio: 4 / 3; margin: 16px 0; border-radius: 15px; background: var(--muted); object-fit: contain; }
@@ -205,6 +214,12 @@
 .notification-dot { width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--primary); }
 .notification-item p { margin: 4px 0; color: var(--muted-foreground); font-size: .75rem; }
 .notification-item time { color: var(--muted-foreground); font-size: .67rem; }
+.notification-item-main { min-width: 0; }
+.notification-item-actions { display: flex; align-items: center; gap: 8px; }
+.notification-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin: 12px 0; }
+.notification-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; margin-top: 18px; padding: 16px; border: 1px solid var(--border); border-radius: 18px; background: var(--card); box-shadow: var(--clay-shadow-soft); }
+.notification-form h2 { margin: 0; }
+.notification-filter button { flex: 0 0 auto; }
 .notification-empty-art { width: 150px; height: 145px; margin: 5px auto 10px; object-fit: contain; }
 .hero-page-art { width: 100%; max-height: 190px; margin: 12px 0; object-fit: contain; }
 .profile-card { display: flex; align-items: center; gap: 16px; padding: 18px; border: 1px solid var(--border); border-radius: 20px; background: var(--card); box-shadow: var(--clay-shadow); }
@@ -220,6 +235,11 @@
 .text-size-large { font-size: 18px; }
 .text-size-small h1 { font-size: 1.5rem; }
 .text-size-large h1 { font-size: 1.82rem; }
+html[data-text-size='small'] body { font-size: 15px; }
+html[data-text-size='normal'] body { font-size: 16px; }
+html[data-text-size='large'] body { font-size: 18px; }
+html[data-text-size='small'] h1 { font-size: 1.5rem; }
+html[data-text-size='large'] h1 { font-size: 1.82rem; }
 @keyframes pulse { 50% { opacity: .48; } }
 @media (min-width: 680px) {
   .app-shell { padding-bottom: 20px; }

@@ -79,7 +79,7 @@ function HomeData() {
               );
             })}
             {reportedPrices.length === 0 && <Empty title="unavailable" message="notConnected" />}
-            <DataFooter meta={mandi.data.meta} date={reportedPrices[0]?.arrival_date} />
+            <DataFooter meta={mandi.data.meta} {...(reportedPrices[0]?.arrival_date ? { date: reportedPrices[0].arrival_date } : {})} />
           </section>
           {mandi.data.meta.demo && <DemoNotice />}
           <Link to="/sources" className="trust-band">

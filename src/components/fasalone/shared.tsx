@@ -18,7 +18,7 @@ function weatherImage(condition: string) {
   if (normalized.includes('thunder') || normalized.includes('storm')) return fasaloneAssets.weather.storm;
   if (normalized.includes('lightning')) return fasaloneAssets.weather.lightning;
   if (normalized.includes('rain') || normalized.includes('shower')) return fasaloneAssets.weather.rainy;
-  if (normalized.includes('cloud')) return normalized.includes('partly') ? fasaloneAssets.weather.lightning : fasaloneAssets.weather.cloudy;
+  if (normalized.includes('cloud')) return fasaloneAssets.weather.cloudy;
   return fasaloneAssets.weather.sunny;
 }
 
